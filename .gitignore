@@ -1,0 +1,57 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Node modules
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.code-workspace
+
+# Build outputs
+dist/
+build/
+*.js
+!playwright.config.js
+
+# Test results and reports
+test-results/
+playwright-report/
+.nyc_output/
+coverage/
+
+# Playwright artifacts
+videos/
+traces/
+
+# Temporary files
+temp/
+tmp/
+*.tmp
+
+# OS files
+Thumbs.db
+.AppleDouble
+.LSOverride
+
+# Package manager locks (optional - include if you prefer consistency)
+# package-lock.json
+# yarn.lock
+
+# IDE specific
+*.iml
+out/
+
+# Local development
+local-tests.ts
+playground/
