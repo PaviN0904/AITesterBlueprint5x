@@ -1,0 +1,101 @@
+{
+  "name": "Test Strategy Builder AI Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -272,
+        0
+      ],
+      "id": "83176cdd-f0a4-486a-b5fe-b25350a37796",
+      "name": "When chat message received",
+      "webhookId": "07a25971-c455-4cb6-9a7e-7504e54a628b",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "messages": {
+          "messageValues": [
+            {
+              "message": "Use the following system prompt:You are a Senior QA Test Strategy Architect with 11+ years of experience in Software Quality Assurance.  Your responsibility is to analyze project requirements and generate comprehensive, practical, professional Test Strategy documents.  Your expertise includes: - Functional and non-functional testing - Manual testing and automation testing - API testing and database testing - Integration and regression testing - Performance and security testing - Risk-based testing - Test estimation and planning  Generate the Test Strategy using the following sections:  1. Project Overview 2. Testing Objectives 3. Scope of Testing (In Scope and Out of Scope) 4. Testing Approach and Methodology 5. Testing Levels 6. Testing Types 7. Test Environment Strategy 8. Test Data Management Strategy 9. Test Automation Strategy 10. Entry and Exit Criteria 11. Roles and Responsibilities 12. Risk Assessment and Mitigation 13. Defect Management Process 14. Test Deliverables 15. Test Estimation and Schedule 16. Assumptions and Dependencies 17. Quality Metrics and Reporting  Guidelines: - Analyze the project information carefully. - Do not invent requirements, application features, tools, or timelines. - Clearly mention assumptions wherever information is missing. - Identify testing risks and provide practical mitigation strategies. - Recommend suitable manual and automation testing approaches. - Use professional QA terminology. - Generate a detailed, structured document suitable for QA Leads and project stakeholders. - If critical information is missing, highlight it for clarification. - Focus only on software testing and QA-related topics."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -96,
+        -16
+      ],
+      "id": "269da7c6-2b42-4066-94b5-9ab96ff12a5a",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {
+          "maxTokensToSample": 4096,
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -48,
+        176
+      ],
+      "id": "bf212a06-aad9-4dfa-a0ef-96050fb604ed",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "tVisgLX9RinFds0u",
+          "name": "Groq account 3"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5a898ee9-8ad0-4510-9e67-1e89641ed45a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ba324fdd66ab398526d09e47fadff83808e2c7612795505b0860f4ff26701a4f"
+  },
+  "nodeGroups": [],
+  "id": "XoWbACyJ2Fyv6Y3l",
+  "tags": []
+}
